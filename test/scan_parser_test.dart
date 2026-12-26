@@ -39,6 +39,18 @@ void main() {
     ]);
     expect(p.name, 'Charizard');
   });
+  for (final (line, name) in [
+    ('Furret HP110', 'Furret'),
+    ('Furret PS 110', 'Furret'),
+    ('HP110 Furret', 'Furret'),
+    ('110 PS Furret', 'Furret'),
+    ('PS110', null),
+    ('HP 110', null),
+  ]) {
+    test('Lee el nombre junto a los puntos de salud en $line', () {
+      expect(parser.parse([OcrLine(line)]).name, name);
+    });
+  }
   test('Ordena por número, total y nombre', () {
     const a = Card(
       id: 'a',

@@ -30,6 +30,10 @@ class ScanParser {
     r'^(?:basic|básico|basico|stage\s*\d|fase\s*\d|ps\s*\d|hp\s*\d|pokémon|pokemon|trainer|entrenador|energía|energy)\b',
     caseSensitive: false,
   );
+  static final _health = RegExp(
+    r'\b(?:(?:HP|PS)\s*[:.]?\s*\d{1,3}|\d{1,3}\s*(?:HP|PS))\b',
+    caseSensitive: false,
+  );
 
   static String _number(String text) {
     final upper = text.toUpperCase();
@@ -75,7 +79,7 @@ class ScanParser {
     }
     String? name;
     for (final line in sorted) {
-      final t = line.text.trim();
+      final t = line.text.replaceAll(_health, ' ').trim();
       if (t.isEmpty ||
           _ignore.hasMatch(t) ||
           _fraction.hasMatch(t) ||

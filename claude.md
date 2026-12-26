@@ -63,3 +63,6 @@ Se consultó la lista de expansiones de TCGdex una vez y se incorporó cardCount
 
 ## Corrección C2
 ScanService intenta la búsqueda por número si fallan nombre y número y después el nombre solo. Se añadió test/scan_service_test.dart con un nombre OCR incorrecto y respuestas simuladas. flutter analyze y 43 pruebas pasaron.
+
+## Corrección C3
+ScanParser elimina los puntos de salud antes de validar el nombre, tanto delante como detrás de la cifra. Se añadieron seis casos para HP y PS, incluidas líneas sin nombre. flutter analyze y 49 pruebas pasaron.
