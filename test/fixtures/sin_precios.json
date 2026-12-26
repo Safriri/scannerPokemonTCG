@@ -1,0 +1,54 @@
+{
+  "category": "Energy",
+  "id": "tk-xy-su-1",
+  "localId": "1",
+  "name": "Water Energy",
+  "rarity": "Common",
+  "set": {
+    "cardCount": {
+      "official": 30,
+      "total": 30
+    },
+    "id": "tk-xy-su",
+    "name": "XY trainer Kit (Suicune)",
+    "symbol": "https://assets.tcgdex.net/univ/tk/tk-xy-su/symbol"
+  },
+  "variants": {
+    "firstEdition": false,
+    "holo": false,
+    "normal": true,
+    "reverse": false,
+    "wPromo": false
+  },
+  "variants_detailed": [
+    {
+      "type": "normal",
+      "size": "standard",
+      "variantId": "generated"
+    }
+  ],
+  "energyType": "Normal",
+  "legal": {
+    "standard": true,
+    "expanded": true
+  },
+  "updated": "2025-08-16T20:39:55Z",
+  "thirdParty": {
+    "tcgplayer": 118828
+  },
+  "pricing": {
+    "cardmarket": null,
+    "tcgplayer": {
+      "unit": "USD",
+      "updated": "2026-12-26T10:32:30.434Z",
+      "normal": {
+        "productId": 118828,
+        "lowPrice": 0.13,
+        "midPrice": 0.2,
+        "highPrice": 19.56,
+        "marketPrice": 0.2,
+        "directLowPrice": null
+      }
+    }
+  }
+}

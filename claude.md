@@ -1,7 +1,7 @@
 # Informe para Claude
 
 ## Estado
-Hecha: tarea 1. Pendientes: tareas 2 a 11.
+Hechas: 1, 2. Pendientes: 3, 4, 5, 6, 7, 8, 9, 10, 11.
 
 ## Tarea 1
 Se creó la base Flutter para Android e iOS, una pantalla vacía, permisos de cámara y fotos, configuración de firma y CI. Los archivos principales son lib/main.dart, android/, ios/ y .github/workflows/ci.yml. La versión de Flutter está fijada en .flutter-version y CI.
@@ -15,3 +15,6 @@ No hay dispositivo físico conectado ni macOS local. La compilación de iOS se v
 ## Decisiones
 Se usa Flutter 3.50.4, la versión estable publicada al iniciar el proyecto. La clave de Android se conserva fuera del repositorio y sus secretos se configuraron en GitHub. Las solicitudes de cambios desde forks pueden compilar en depuración sin publicar APK.
 
+
+## Tarea 2
+Se añadieron Card, CardPrice y PriceMetrics en lib/core/card.dart. Conservan identificadores, variantes y precios de Cardmarket, incluidos valores nulos. test/fixtures contiene respuestas reales de TCGdex con y sin precios. Se ejecutaron flutter analyze y flutter test en Windows con 3 pruebas correctas.
