@@ -1,7 +1,7 @@
 # Informe para Claude
 
 ## Estado
-Hechas: 1, 2, 3, 4, 5, 6. Pendientes: 7, 8, 9, 10, 11.
+Hechas: 1, 2, 3, 4, 5, 6, 7. Pendientes: 8, 9, 10, 11.
 
 ## Tarea 1
 Se creó la base Flutter para Android e iOS, una pantalla vacía, permisos de cámara y fotos, configuración de firma y CI. Los archivos principales son lib/main.dart, android/, ios/ y .github/workflows/ci.yml. La versión de Flutter está fijada en .flutter-version y CI.
@@ -30,3 +30,6 @@ Se añadieron ScannerPage y ScanService en lib/features/scanner_page.dart, permi
 
 ## Tarea 6
 Se añadió lib/features/confirmation_page.dart con imagen, nombre, expansión, número y selector de variante. La selección exige pulsar Confirmar carta. El detalle usa inglés si falta en español. flutter analyze y las pruebas de confirmación y cliente pasaron.
+
+## Tarea 7
+Se añadieron la base SQLite y su código generado en lib/data/, la cuadrícula con búsqueda, ordenación y borrado en lib/features/library_page.dart y la navegación de confirmación a biblioteca. Las pruebas verifican duplicados, variantes y reapertura de un archivo SQLite. flutter analyze y 30 pruebas pasaron. Actions detectó errores de R8 por clases opcionales de ML Kit y un fallo de lint con Java 17. Se añadieron reglas específicas para los scripts no usados y CI pasó a Java 21. La compilación release se está comprobando.
