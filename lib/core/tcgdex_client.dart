@@ -91,10 +91,18 @@ class TcgdexClient implements PriceProvider {
     String language = 'es',
     bool refresh = false,
   }) async {
-    final data = await _get(
-      Uri.https('api.tcgdex.net', '/v2/$language/cards/$id'),
-      refresh: refresh,
-    );
+    dynamic data;
+    try {
+      data = await _get(
+        Uri.https('api.tcgdex.net', '/v2/$language/cards/$id'),
+        refresh: refresh,
+      );
+    } on CatalogException catch (e) {
+      if (language == 'es' && e.type == CatalogError.notFound) {
+        return detail(id, language: 'en', refresh: refresh);
+      }
+      rethrow;
+    }
     try {
       return Card.fromJson(data as Json);
     } on TypeError {

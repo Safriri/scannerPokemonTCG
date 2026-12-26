@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/card.dart' as model;
 import 'core/tcgdex_client.dart';
+import 'features/confirmation_page.dart';
 import 'features/scanner_page.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
@@ -27,17 +28,10 @@ class _ScannerAppState extends State<ScannerApp> {
   Future<void> showCandidates(List<model.Card> cards) async {
     await navigatorKey.currentState!.push(
       MaterialPageRoute<void>(
-        builder: (_) => Scaffold(
-          appBar: AppBar(title: const Text('Cartas encontradas')),
-          body: ListView(
-            children: [
-              for (final card in cards)
-                ListTile(
-                  title: Text(card.name),
-                  subtitle: Text('Número ${card.localId}'),
-                ),
-            ],
-          ),
+        builder: (context) => ConfirmationPage(
+          cards: cards,
+          catalog: catalog,
+          onConfirmed: (_) => Navigator.of(context).pop(),
         ),
       ),
     );

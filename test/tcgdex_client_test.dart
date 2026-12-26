@@ -6,6 +6,17 @@ import 'package:http/testing.dart';
 import 'package:scanner_pokemon_tcg/core/tcgdex_client.dart';
 
 void main() {
+  test('Recupera el detalle en inglés si falta en español', () async {
+    final catalog = TcgdexClient(
+      MockClient((request) async {
+        if (request.url.path.contains('/es/')) {
+          return http.Response('', 404);
+        }
+        return http.Response('{"id":"a","name":"A","localId":"1"}', 200);
+      }),
+    );
+    expect((await catalog.detail('a')).id, 'a');
+  });
   test(
     'Busca en español, usa inglés si no hay resultados y almacena en caché',
     () async {

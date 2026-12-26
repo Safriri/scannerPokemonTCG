@@ -71,7 +71,7 @@ claude.md
 | [x] | 3. Cliente TCGdex | 10 % | 25 % |
 | [x] | 4. Parser del texto escaneado | 15 % | 40 % |
 | [x] | 5. Escáner con cámara | 15 % | 55 % |
-| [ ] | 6. Confirmación de la carta | 5 % | 60 % |
+| [x] | 6. Confirmación de la carta | 5 % | 60 % |
 | [ ] | 7. Biblioteca | 10 % | 70 % |
 | [ ] | 8. Comparación de precios | 5 % | 75 % |
 | [ ] | 9. Estimación de nota PSA | 10 % | 85 % |
