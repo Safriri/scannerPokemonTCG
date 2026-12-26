@@ -78,6 +78,11 @@ String normalizedCardNumber(String number) => number
 String _normalizedName(String value) =>
     value.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]'), '');
 
+bool sameExpansion(String a, String b) {
+  String normalize(String s) => _normalizedName(s.split(':').last);
+  return normalize(a).isNotEmpty && normalize(a) == normalize(b);
+}
+
 List<GradedCandidate> matchingCandidates(
   List<GradedCandidate> candidates,
   Card card,
@@ -92,9 +97,8 @@ List<GradedCandidate> matchingCandidates(
         )
         .toList()
       ..sort((a, b) {
-        final set = _normalizedName(card.setName);
-        final aa = _normalizedName(a.setName) == set ? 0 : 1;
-        final bb = _normalizedName(b.setName) == set ? 0 : 1;
+        final aa = sameExpansion(a.setName, card.setName) ? 0 : 1;
+        final bb = sameExpansion(b.setName, card.setName) ? 0 : 1;
         return aa.compareTo(bb);
       });
 

@@ -17,6 +17,11 @@ class MemoryCache implements GradedCache {
 }
 
 void main() {
+  test('Compara expansiones con prefijos de código', () {
+    expect(sameExpansion('SWSH07: Evolving Skies', 'Evolving Skies'), isTrue);
+    expect(sameExpansion('Base Set', 'Base Set 2'), isFalse);
+    expect(sameExpansion('', ''), isFalse);
+  });
   const card = model.Card(
     id: 'base1-4',
     name: 'Charizard',

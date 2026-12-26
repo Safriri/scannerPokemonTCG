@@ -1,7 +1,19 @@
 # Informe para Claude
 
 ## Estado
-Hechas: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. Pendientes: 11.
+Hechas: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11. Pendientes: ninguna.
+
+## Tarea 1
+Se creó la base Flutter para Android e iOS, una pantalla vacía, permisos de cámara y fotos, configuración de firma y CI. Los archivos principales son lib/main.dart, android/, ios/ y .github/workflows/ci.yml. La versión de Flutter está fijada en .flutter-version y CI.
+
+## Verificación
+flutter analyze y 41 pruebas locales pasaron. La compilación Android release local terminó correctamente. La prueba de integración OCR pasó en el emulador Android con una imagen real de ejemplo. La ejecución de CI 51987912601 completó Android e iOS con éxito. La ejecución del último commit se consulta en GitHub Actions.
+
+## Problemas
+No hay un Android físico conectado ni un iPhone o Mac local para probar la cámara. La prueba del emulador verifica OCR sobre una imagen. Falta validar la consulta autenticada a PokemonPriceTracker con una clave personal y probar la firma e instalación en un iPhone. La calidad y graduación son heurísticas orientativas.
+
+## Decisiones
+Se usa Flutter 3.50.4, fijado en el repositorio y en CI. La clave de firma Android permanece fuera del repositorio y sus secretos están configurados en GitHub. Las solicitudes de cambios sin secretos pueden compilar en depuración.
 
 ## Tarea 1
 Se creó la base Flutter para Android e iOS, una pantalla vacía, permisos de cámara y fotos, configuración de firma y CI. Los archivos principales son lib/main.dart, android/, ios/ y .github/workflows/ci.yml. La versión de Flutter está fijada en .flutter-version y CI.
@@ -42,3 +54,6 @@ Se añadieron la corrección de perspectiva, las comprobaciones heurísticas de 
 
 ## Tarea 10
 Se implementaron GradedPriceProvider y PokemonPriceTracker en lib/core/graded_prices.dart. La consulta incluye eBay, compara nombre y número y presenta expansión y número para confirmar la coincidencia. La caché persiste 24 horas y se reserva un presupuesto local conservador de 100 créditos diarios; la respuesta del servidor puede imponer otros límites. Ajustes guarda la clave con flutter_secure_storage. El detalle muestra medianas, ventas, fecha y conversión aproximada con el tipo BCE publicado. Solo se muestran datos de la impresión principal si coincide con la variante. Se consultó la documentación oficial de PokemonPriceTracker y se comprobó el rechazo 401 sin clave y el XML real del BCE. flutter analyze y 40 pruebas pasaron. No se pudo verificar una respuesta autenticada sin una clave de usuario; las pruebas usan respuestas simuladas.
+
+## Tarea 11
+Se añadieron iconos originales para Android e iOS, regenerables con tool/generate_icons.dart. Se conservó el tema oscuro del sistema y los estados de carga y vacío. README.md explica el uso, la instalación de APK e iPhone, la firma y las limitaciones. Se aclaró la confirmación de expansiones con nombres distintos. flutter analyze y 41 pruebas pasaron, Android release compiló localmente y la prueba OCR pasó en el emulador. CI 51987912601 terminó con Android e iOS en verde antes de estos acabados. No había móvil Android físico ni Mac o iPhone disponibles para probar la cámara o la instalación física. El último commit se valida en GitHub Actions.

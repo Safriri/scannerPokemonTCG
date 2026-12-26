@@ -102,6 +102,29 @@ class _GradedPricesPanelState extends State<GradedPricesPanel> {
         ),
       );
       if (selected == null || !mounted) return;
+      if (saved != selected.id &&
+          !sameExpansion(selected.setName, english.setName)) {
+        final confirmed = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Revisar expansión'),
+            content: Text(
+              'Los nombres difieren. Confirma únicamente si ${selected!.setName} corresponde a ${english.setName}.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Cancelar'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('Confirmar expansión'),
+              ),
+            ],
+          ),
+        );
+        if (confirmed != true || !mounted) return;
+      }
       await cache.write(selectedKey, selected.id);
       final currentRate = await exchange.getRate();
       if (mounted) {
