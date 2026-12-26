@@ -66,3 +66,6 @@ ScanService intenta la búsqueda por número si fallan nombre y número y despu�
 
 ## Corrección C3
 ScanParser elimina los puntos de salud antes de validar el nombre, tanto delante como detrás de la cifra. Se añadieron seis casos para HP y PS, incluidas líneas sin nombre. flutter analyze y 49 pruebas pasaron.
+
+## Corrección C4
+Se actualizaron checkout a v7, setup-java a v6 y upload-artifact a v7 en .github/workflows/ci.yml. Se comprobó en los metadatos oficiales de esas versiones que usan Node 24. El resultado de la compilación y los avisos se comprueban en la ejecución de GitHub Actions asociada a este commit.

@@ -185,7 +185,7 @@ Las tareas 1 a 11 están hechas: no las repitas. Haz estas correcciones en orden
 | [x] | C1. Usar el total de la expansión al ordenar | 40 % | 40 % |
 | [x] | C2. Búsqueda solo por número | 25 % | 65 % |
 | [x] | C3. Nombre con PS/HP en la misma línea | 25 % | 90 % |
-| [ ] | C4. Actualizar las actions de CI | 10 % | 100 % |
+| [x] | C4. Actualizar las actions de CI | 10 % | 100 % |
 
 ### C1. Usar el total de la expansión al ordenar (40 %)
 `ScanParser.rank` recibe los resultados resumidos de la búsqueda de TCGdex, que no traen la expansión ni su total oficial, así que el `189` de `136/189` no se usa. Obtén ese dato antes de ordenar y antes de `take(50)`, sin lanzar peticiones innecesarias.
