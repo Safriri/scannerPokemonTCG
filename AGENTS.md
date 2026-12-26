@@ -70,7 +70,7 @@ claude.md
 | [x] | 2. Modelos de datos | 5 % | 15 % |
 | [x] | 3. Cliente TCGdex | 10 % | 25 % |
 | [x] | 4. Parser del texto escaneado | 15 % | 40 % |
-| [ ] | 5. Escáner con cámara | 15 % | 55 % |
+| [x] | 5. Escáner con cámara | 15 % | 55 % |
 | [ ] | 6. Confirmación de la carta | 5 % | 60 % |
 | [ ] | 7. Biblioteca | 10 % | 70 % |
 | [ ] | 8. Comparación de precios | 5 % | 75 % |

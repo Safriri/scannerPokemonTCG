@@ -1,7 +1,7 @@
 # Informe para Claude
 
 ## Estado
-Hechas: 1, 2, 3, 4. Pendientes: 5, 6, 7, 8, 9, 10, 11.
+Hechas: 1, 2, 3, 4, 5. Pendientes: 6, 7, 8, 9, 10, 11.
 
 ## Tarea 1
 Se creó la base Flutter para Android e iOS, una pantalla vacía, permisos de cámara y fotos, configuración de firma y CI. Los archivos principales son lib/main.dart, android/, ios/ y .github/workflows/ci.yml. La versión de Flutter está fijada en .flutter-version y CI.
@@ -24,3 +24,6 @@ Se añadieron el cliente HTTP y PriceProvider en lib/core, con búsqueda por nom
 
 ## Tarea 4
 Se creó lib/core/scan_parser.dart con lectura por posición, números de colección, códigos de promoción y ordenación de candidatas. test/scan_parser_test.dart pasó 20 casos, incluidos ceros y confusiones OCR. flutter analyze pasó sin incidencias.
+
+## Tarea 5
+Se añadieron ScannerPage y ScanService en lib/features/scanner_page.dart, permisos y dependencias de cámara, galería y ML Kit. La búsqueda manual funciona como alternativa. Se incorporó el recurso latino de ML Kit para iOS desde la versión 9.0.3 indicada por el paquete. flutter analyze, 26 pruebas y flutter build apk --debug pasaron. La prueba integration_test/scanner_test.dart pasó en el emulador Android con una imagen real de TCGdex y devolvió la carta correcta. No se probó una foto tomada con un móvil físico.
