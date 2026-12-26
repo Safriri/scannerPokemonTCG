@@ -74,6 +74,17 @@ class $LibraryEntriesTable extends LibraryEntries
     type: DriftSqlType.double,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _estimateJsonMeta = const VerificationMeta(
+    'estimateJson',
+  );
+  @override
+  late final GeneratedColumn<String> estimateJson = GeneratedColumn<String>(
+    'estimate_json',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     cardId,
@@ -82,6 +93,7 @@ class $LibraryEntriesTable extends LibraryEntries
     quantity,
     addedAt,
     savedPrice,
+    estimateJson,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -139,6 +151,15 @@ class $LibraryEntriesTable extends LibraryEntries
         savedPrice.isAcceptableOrUnknown(data['saved_price']!, _savedPriceMeta),
       );
     }
+    if (data.containsKey('estimate_json')) {
+      context.handle(
+        _estimateJsonMeta,
+        estimateJson.isAcceptableOrUnknown(
+          data['estimate_json']!,
+          _estimateJsonMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -172,6 +193,10 @@ class $LibraryEntriesTable extends LibraryEntries
         DriftSqlType.double,
         data['${effectivePrefix}saved_price'],
       ),
+      estimateJson: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}estimate_json'],
+      ),
     );
   }
 
@@ -188,6 +213,7 @@ class LibraryRow extends DataClass implements Insertable<LibraryRow> {
   final int quantity;
   final DateTime addedAt;
   final double? savedPrice;
+  final String? estimateJson;
   const LibraryRow({
     required this.cardId,
     required this.variant,
@@ -195,6 +221,7 @@ class LibraryRow extends DataClass implements Insertable<LibraryRow> {
     required this.quantity,
     required this.addedAt,
     this.savedPrice,
+    this.estimateJson,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -206,6 +233,9 @@ class LibraryRow extends DataClass implements Insertable<LibraryRow> {
     map['added_at'] = Variable<DateTime>(addedAt);
     if (!nullToAbsent || savedPrice != null) {
       map['saved_price'] = Variable<double>(savedPrice);
+    }
+    if (!nullToAbsent || estimateJson != null) {
+      map['estimate_json'] = Variable<String>(estimateJson);
     }
     return map;
   }
@@ -220,6 +250,9 @@ class LibraryRow extends DataClass implements Insertable<LibraryRow> {
       savedPrice: savedPrice == null && nullToAbsent
           ? const Value.absent()
           : Value(savedPrice),
+      estimateJson: estimateJson == null && nullToAbsent
+          ? const Value.absent()
+          : Value(estimateJson),
     );
   }
 
@@ -235,6 +268,7 @@ class LibraryRow extends DataClass implements Insertable<LibraryRow> {
       quantity: serializer.fromJson<int>(json['quantity']),
       addedAt: serializer.fromJson<DateTime>(json['addedAt']),
       savedPrice: serializer.fromJson<double?>(json['savedPrice']),
+      estimateJson: serializer.fromJson<String?>(json['estimateJson']),
     );
   }
   @override
@@ -247,6 +281,7 @@ class LibraryRow extends DataClass implements Insertable<LibraryRow> {
       'quantity': serializer.toJson<int>(quantity),
       'addedAt': serializer.toJson<DateTime>(addedAt),
       'savedPrice': serializer.toJson<double?>(savedPrice),
+      'estimateJson': serializer.toJson<String?>(estimateJson),
     };
   }
 
@@ -257,6 +292,7 @@ class LibraryRow extends DataClass implements Insertable<LibraryRow> {
     int? quantity,
     DateTime? addedAt,
     Value<double?> savedPrice = const Value.absent(),
+    Value<String?> estimateJson = const Value.absent(),
   }) => LibraryRow(
     cardId: cardId ?? this.cardId,
     variant: variant ?? this.variant,
@@ -264,6 +300,7 @@ class LibraryRow extends DataClass implements Insertable<LibraryRow> {
     quantity: quantity ?? this.quantity,
     addedAt: addedAt ?? this.addedAt,
     savedPrice: savedPrice.present ? savedPrice.value : this.savedPrice,
+    estimateJson: estimateJson.present ? estimateJson.value : this.estimateJson,
   );
   LibraryRow copyWithCompanion(LibraryEntriesCompanion data) {
     return LibraryRow(
@@ -275,6 +312,9 @@ class LibraryRow extends DataClass implements Insertable<LibraryRow> {
       savedPrice: data.savedPrice.present
           ? data.savedPrice.value
           : this.savedPrice,
+      estimateJson: data.estimateJson.present
+          ? data.estimateJson.value
+          : this.estimateJson,
     );
   }
 
@@ -286,14 +326,22 @@ class LibraryRow extends DataClass implements Insertable<LibraryRow> {
           ..write('cardJson: $cardJson, ')
           ..write('quantity: $quantity, ')
           ..write('addedAt: $addedAt, ')
-          ..write('savedPrice: $savedPrice')
+          ..write('savedPrice: $savedPrice, ')
+          ..write('estimateJson: $estimateJson')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(cardId, variant, cardJson, quantity, addedAt, savedPrice);
+  int get hashCode => Object.hash(
+    cardId,
+    variant,
+    cardJson,
+    quantity,
+    addedAt,
+    savedPrice,
+    estimateJson,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -303,7 +351,8 @@ class LibraryRow extends DataClass implements Insertable<LibraryRow> {
           other.cardJson == this.cardJson &&
           other.quantity == this.quantity &&
           other.addedAt == this.addedAt &&
-          other.savedPrice == this.savedPrice);
+          other.savedPrice == this.savedPrice &&
+          other.estimateJson == this.estimateJson);
 }
 
 class LibraryEntriesCompanion extends UpdateCompanion<LibraryRow> {
@@ -313,6 +362,7 @@ class LibraryEntriesCompanion extends UpdateCompanion<LibraryRow> {
   final Value<int> quantity;
   final Value<DateTime> addedAt;
   final Value<double?> savedPrice;
+  final Value<String?> estimateJson;
   final Value<int> rowid;
   const LibraryEntriesCompanion({
     this.cardId = const Value.absent(),
@@ -321,6 +371,7 @@ class LibraryEntriesCompanion extends UpdateCompanion<LibraryRow> {
     this.quantity = const Value.absent(),
     this.addedAt = const Value.absent(),
     this.savedPrice = const Value.absent(),
+    this.estimateJson = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   LibraryEntriesCompanion.insert({
@@ -330,6 +381,7 @@ class LibraryEntriesCompanion extends UpdateCompanion<LibraryRow> {
     this.quantity = const Value.absent(),
     required DateTime addedAt,
     this.savedPrice = const Value.absent(),
+    this.estimateJson = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : cardId = Value(cardId),
        variant = Value(variant),
@@ -342,6 +394,7 @@ class LibraryEntriesCompanion extends UpdateCompanion<LibraryRow> {
     Expression<int>? quantity,
     Expression<DateTime>? addedAt,
     Expression<double>? savedPrice,
+    Expression<String>? estimateJson,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -351,6 +404,7 @@ class LibraryEntriesCompanion extends UpdateCompanion<LibraryRow> {
       if (quantity != null) 'quantity': quantity,
       if (addedAt != null) 'added_at': addedAt,
       if (savedPrice != null) 'saved_price': savedPrice,
+      if (estimateJson != null) 'estimate_json': estimateJson,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -362,6 +416,7 @@ class LibraryEntriesCompanion extends UpdateCompanion<LibraryRow> {
     Value<int>? quantity,
     Value<DateTime>? addedAt,
     Value<double?>? savedPrice,
+    Value<String?>? estimateJson,
     Value<int>? rowid,
   }) {
     return LibraryEntriesCompanion(
@@ -371,6 +426,7 @@ class LibraryEntriesCompanion extends UpdateCompanion<LibraryRow> {
       quantity: quantity ?? this.quantity,
       addedAt: addedAt ?? this.addedAt,
       savedPrice: savedPrice ?? this.savedPrice,
+      estimateJson: estimateJson ?? this.estimateJson,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -396,6 +452,9 @@ class LibraryEntriesCompanion extends UpdateCompanion<LibraryRow> {
     if (savedPrice.present) {
       map['saved_price'] = Variable<double>(savedPrice.value);
     }
+    if (estimateJson.present) {
+      map['estimate_json'] = Variable<String>(estimateJson.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -411,6 +470,7 @@ class LibraryEntriesCompanion extends UpdateCompanion<LibraryRow> {
           ..write('quantity: $quantity, ')
           ..write('addedAt: $addedAt, ')
           ..write('savedPrice: $savedPrice, ')
+          ..write('estimateJson: $estimateJson, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -436,6 +496,7 @@ typedef $$LibraryEntriesTableCreateCompanionBuilder =
       Value<int> quantity,
       required DateTime addedAt,
       Value<double?> savedPrice,
+      Value<String?> estimateJson,
       Value<int> rowid,
     });
 typedef $$LibraryEntriesTableUpdateCompanionBuilder =
@@ -446,6 +507,7 @@ typedef $$LibraryEntriesTableUpdateCompanionBuilder =
       Value<int> quantity,
       Value<DateTime> addedAt,
       Value<double?> savedPrice,
+      Value<String?> estimateJson,
       Value<int> rowid,
     });
 
@@ -485,6 +547,11 @@ class $$LibraryEntriesTableFilterComposer
 
   ColumnFilters<double> get savedPrice => $composableBuilder(
     column: $table.savedPrice,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get estimateJson => $composableBuilder(
+    column: $table.estimateJson,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -527,6 +594,11 @@ class $$LibraryEntriesTableOrderingComposer
     column: $table.savedPrice,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get estimateJson => $composableBuilder(
+    column: $table.estimateJson,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$LibraryEntriesTableAnnotationComposer
@@ -555,6 +627,11 @@ class $$LibraryEntriesTableAnnotationComposer
 
   GeneratedColumn<double> get savedPrice => $composableBuilder(
     column: $table.savedPrice,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get estimateJson => $composableBuilder(
+    column: $table.estimateJson,
     builder: (column) => column,
   );
 }
@@ -598,6 +675,7 @@ class $$LibraryEntriesTableTableManager
                 Value<int> quantity = const Value.absent(),
                 Value<DateTime> addedAt = const Value.absent(),
                 Value<double?> savedPrice = const Value.absent(),
+                Value<String?> estimateJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => LibraryEntriesCompanion(
                 cardId: cardId,
@@ -606,6 +684,7 @@ class $$LibraryEntriesTableTableManager
                 quantity: quantity,
                 addedAt: addedAt,
                 savedPrice: savedPrice,
+                estimateJson: estimateJson,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -616,6 +695,7 @@ class $$LibraryEntriesTableTableManager
                 Value<int> quantity = const Value.absent(),
                 required DateTime addedAt,
                 Value<double?> savedPrice = const Value.absent(),
+                Value<String?> estimateJson = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => LibraryEntriesCompanion.insert(
                 cardId: cardId,
@@ -624,6 +704,7 @@ class $$LibraryEntriesTableTableManager
                 quantity: quantity,
                 addedAt: addedAt,
                 savedPrice: savedPrice,
+                estimateJson: estimateJson,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0

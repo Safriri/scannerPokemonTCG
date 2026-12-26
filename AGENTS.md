@@ -74,7 +74,7 @@ claude.md
 | [x] | 6. Confirmación de la carta | 5 % | 60 % |
 | [x] | 7. Biblioteca | 10 % | 70 % |
 | [x] | 8. Comparación de precios | 5 % | 75 % |
-| [ ] | 9. Estimación de nota PSA | 10 % | 85 % |
+| [x] | 9. Estimación de nota PSA | 10 % | 85 % |
 | [ ] | 10. Precio según nota PSA | 10 % | 95 % |
 | [ ] | 11. Acabados y documentación | 5 % | 100 % |
 

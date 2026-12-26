@@ -1,7 +1,7 @@
 # Informe para Claude
 
 ## Estado
-Hechas: 1, 2, 3, 4, 5, 6, 7, 8. Pendientes: 9, 10, 11.
+Hechas: 1, 2, 3, 4, 5, 6, 7, 8, 9. Pendientes: 10, 11.
 
 ## Tarea 1
 Se creó la base Flutter para Android e iOS, una pantalla vacía, permisos de cámara y fotos, configuración de firma y CI. Los archivos principales son lib/main.dart, android/, ios/ y .github/workflows/ci.yml. La versión de Flutter está fijada en .flutter-version y CI.
@@ -36,3 +36,6 @@ Se añadieron la base SQLite y su código generado en lib/data/, la cuadrícula 
 
 ## Tarea 8
 Se añadieron cálculos en lib/core/pricing.dart, detalle con fecha y actualización en lib/features/card_detail_page.dart y valoración total en la biblioteca. Las comparaciones conservan el precio inicial y muestran Sin datos cuando falta información. En la respuesta real swsh3-136, TCGdex dio 0,11 EUR tanto para normal como para reverse. Se usa el precio por variante cuando está disponible y se advierte de esa limitación. Para ediciones múltiples se prefiere la impresión estándar sin sello. flutter analyze y 32 pruebas pasaron. El release Android local pasó tras corregir R8 en la tarea anterior.
+
+## Tarea 9
+Se añadieron la corrección de perspectiva, las comprobaciones heurísticas de calidad y las sugerencias de bordes en lib/core/photo_processing.dart. La pantalla guiada permite revisar ambas caras y sus defectos; lib/core/grading.dart calcula un rango orientativo con límites de centrado conservadores. La biblioteca migra a esquema 2 y guarda el resultado. Los umbrales de defectos y la comprobación de brillos son heurísticos. Se verificaron los estándares publicados por PSA, flutter analyze y 37 pruebas, incluida la migración SQLite. No se validó la captura física ni la correspondencia con una nota oficial.

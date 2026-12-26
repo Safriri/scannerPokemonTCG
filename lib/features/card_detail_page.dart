@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../core/pricing.dart';
+import '../core/grading.dart';
 import '../core/tcgdex_client.dart';
 import '../data/library_database.dart';
 import 'confirmation_page.dart';
+import 'grading_page.dart';
 
 class CardDetailPage extends StatefulWidget {
   final LibraryItem item;
@@ -21,6 +23,7 @@ class CardDetailPage extends StatefulWidget {
 
 class _CardDetailPageState extends State<CardDetailPage> {
   late var card = widget.item.card;
+  late GradeEstimate? estimate = widget.item.estimate;
   bool loading = false;
   String? error;
 
@@ -49,6 +52,23 @@ class _CardDetailPageState extends State<CardDetailPage> {
         ? ''
         : ' (${percent > 0 ? '+' : ''}${percent.toStringAsFixed(1)} %)';
     return '$sign${formatEuro(difference)}$pct';
+  }
+
+  Future<void> grade() async {
+    final result = await Navigator.of(context).push<GradeEstimate>(
+      MaterialPageRoute(builder: (_) => const GradingPage()),
+    );
+    if (result == null || !mounted) return;
+    try {
+      await widget.database.saveEstimate(card.id, widget.item.variant, result);
+      if (mounted) setState(() => estimate = result);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('No se pudo guardar la estimación.')),
+        );
+      }
+    }
   }
 
   @override
@@ -118,6 +138,21 @@ class _CardDetailPageState extends State<CardDetailPage> {
             label: const Text('Actualizar precios'),
           ),
           if (loading) const LinearProgressIndicator(),
+          const Divider(),
+          Text(
+            'Estado PSA orientativo',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          if (estimate != null) ...[
+            Text('PSA ${estimate!.low}–${estimate!.high}'),
+            for (final reason in estimate!.reasons) Text('• $reason'),
+          ],
+          OutlinedButton(
+            onPressed: grade,
+            child: Text(
+              estimate == null ? 'Estimar estado' : 'Revisar estimación',
+            ),
+          ),
         ],
       ),
     );
