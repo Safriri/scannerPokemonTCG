@@ -1,7 +1,7 @@
 # Informe para Claude
 
 ## Estado
-Hechas: 1, 2, 3, 4, 5, 6, 7, 8, 9. Pendientes: 10, 11.
+Hechas: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. Pendientes: 11.
 
 ## Tarea 1
 Se creó la base Flutter para Android e iOS, una pantalla vacía, permisos de cámara y fotos, configuración de firma y CI. Los archivos principales son lib/main.dart, android/, ios/ y .github/workflows/ci.yml. La versión de Flutter está fijada en .flutter-version y CI.
@@ -39,3 +39,6 @@ Se añadieron cálculos en lib/core/pricing.dart, detalle con fecha y actualizac
 
 ## Tarea 9
 Se añadieron la corrección de perspectiva, las comprobaciones heurísticas de calidad y las sugerencias de bordes en lib/core/photo_processing.dart. La pantalla guiada permite revisar ambas caras y sus defectos; lib/core/grading.dart calcula un rango orientativo con límites de centrado conservadores. La biblioteca migra a esquema 2 y guarda el resultado. Los umbrales de defectos y la comprobación de brillos son heurísticos. Se verificaron los estándares publicados por PSA, flutter analyze y 37 pruebas, incluida la migración SQLite. No se validó la captura física ni la correspondencia con una nota oficial.
+
+## Tarea 10
+Se implementaron GradedPriceProvider y PokemonPriceTracker en lib/core/graded_prices.dart. La consulta incluye eBay, compara nombre y número y presenta expansión y número para confirmar la coincidencia. La caché persiste 24 horas y se reserva un presupuesto local conservador de 100 créditos diarios; la respuesta del servidor puede imponer otros límites. Ajustes guarda la clave con flutter_secure_storage. El detalle muestra medianas, ventas, fecha y conversión aproximada con el tipo BCE publicado. Solo se muestran datos de la impresión principal si coincide con la variante. Se consultó la documentación oficial de PokemonPriceTracker y se comprobó el rechazo 401 sin clave y el XML real del BCE. flutter analyze y 40 pruebas pasaron. No se pudo verificar una respuesta autenticada sin una clave de usuario; las pruebas usan respuestas simuladas.

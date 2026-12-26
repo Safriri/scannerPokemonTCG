@@ -6,6 +6,7 @@ import '../core/tcgdex_client.dart';
 import '../data/library_database.dart';
 import 'confirmation_page.dart';
 import 'grading_page.dart';
+import 'graded_prices_panel.dart';
 
 class CardDetailPage extends StatefulWidget {
   final LibraryItem item;
@@ -152,6 +153,13 @@ class _CardDetailPageState extends State<CardDetailPage> {
             child: Text(
               estimate == null ? 'Estimar estado' : 'Revisar estimación',
             ),
+          ),
+          const Divider(),
+          GradedPricesPanel(
+            card: card,
+            variant: widget.item.variant,
+            estimate: estimate,
+            catalog: widget.catalog,
           ),
         ],
       ),

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/library_database.dart';
 import '../core/pricing.dart';
 import 'confirmation_page.dart';
+import 'graded_settings_page.dart';
 
 enum LibrarySort { name, date, price }
 
@@ -53,7 +54,18 @@ class _LibraryPageState extends State<LibraryPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('Mi biblioteca')),
+    appBar: AppBar(
+      title: const Text('Mi biblioteca'),
+      actions: [
+        IconButton(
+          tooltip: 'Ajustes',
+          icon: const Icon(Icons.settings),
+          onPressed: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(builder: (_) => const GradedSettingsPage()),
+          ),
+        ),
+      ],
+    ),
     floatingActionButton: FloatingActionButton.extended(
       onPressed: widget.onScan,
       icon: const Icon(Icons.document_scanner),
