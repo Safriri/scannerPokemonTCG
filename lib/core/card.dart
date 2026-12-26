@@ -86,6 +86,24 @@ class Card {
     this.variantPrices = const {},
   });
 
+  Card withSetMetadata({
+    required String id,
+    required String name,
+    int? officialCount,
+  }) => Card(
+    id: this.id,
+    name: this.name,
+    localId: localId,
+    setId: id,
+    setName: name,
+    officialCount: officialCount,
+    rarity: rarity,
+    image: image,
+    variants: variants,
+    price: price,
+    variantPrices: variantPrices,
+  );
+
   factory Card.fromJson(Json json) {
     final set = json['set'] as Json? ?? {};
     final count = set['cardCount'] as Json? ?? {};

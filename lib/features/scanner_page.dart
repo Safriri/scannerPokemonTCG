@@ -34,6 +34,13 @@ class ScanService {
     if (cards.isEmpty && parsed.name != null && parsed.number != null) {
       cards = await catalog.search(name: parsed.name);
     }
+    if (parsed.total != null && cards.isNotEmpty) {
+      try {
+        cards = await catalog.withSetCounts(cards);
+      } on CatalogException {
+        // El escaneo sigue disponible si no se puede cargar el catálogo.
+      }
+    }
     return parser.rank(parsed, cards);
   }
 

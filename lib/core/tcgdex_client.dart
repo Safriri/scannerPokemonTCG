@@ -86,6 +86,46 @@ class TcgdexClient implements PriceProvider {
     return [];
   }
 
+  // La lista de expansiones incluye cardCount.official y se reutiliza para
+  // todas las candidatas, evitando una petición de detalle por carta.
+  Future<List<Card>> withSetCounts(List<Card> cards) async {
+    if (cards.isEmpty || cards.every((c) => c.officialCount != null)) {
+      return cards;
+    }
+    final data = await _get(Uri.https('api.tcgdex.net', '/v2/es/sets'));
+    if (data is! List) {
+      throw const CatalogException(CatalogError.invalidResponse);
+    }
+    final sets = <String, (String, int?)>{};
+    for (final entry in data) {
+      if (entry is! Map) continue;
+      final id = entry['id'];
+      final name = entry['name'];
+      final count = entry['cardCount'];
+      if (id is String && name is String && count is Map) {
+        final official = count['official'];
+        sets[id] = (name, official is int ? official : null);
+      }
+    }
+    return [for (final card in cards) _withSet(card, sets)];
+  }
+
+  Card _withSet(Card card, Map<String, (String, int?)> sets) {
+    if (card.officialCount != null) return card;
+    final suffix = '-${card.localId}';
+    final separator = card.id.endsWith(suffix)
+        ? card.id.length - suffix.length
+        : card.id.lastIndexOf('-');
+    final setId = card.setId.isNotEmpty
+        ? card.setId
+        : separator > 0
+        ? card.id.substring(0, separator)
+        : '';
+    final set = sets[setId];
+    if (set == null) return card;
+    return card.withSetMetadata(id: setId, name: set.$1, officialCount: set.$2);
+  }
+
   Future<Card> detail(
     String id, {
     String language = 'es',

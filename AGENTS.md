@@ -175,3 +175,36 @@ La app da una **estimación orientativa**, nunca una nota oficial.
 - Probar el escáner en un móvil real Android y, si hay Mac, en un iPhone.
 
 **Hecho:** CI en verde y README completo.
+
+## Correcciones tras la revisión (pendientes)
+
+Las tareas 1 a 11 están hechas: no las repitas. Haz estas correcciones en orden, con un commit por cada una.
+
+| Hecho | Corrección | Peso | Acumulado |
+|---|---|---|---|
+| [x] | C1. Usar el total de la expansión al ordenar | 40 % | 40 % |
+| [ ] | C2. Búsqueda solo por número | 25 % | 65 % |
+| [ ] | C3. Nombre con PS/HP en la misma línea | 25 % | 90 % |
+| [ ] | C4. Actualizar las actions de CI | 10 % | 100 % |
+
+### C1. Usar el total de la expansión al ordenar (40 %)
+`ScanParser.rank` recibe los resultados resumidos de la búsqueda de TCGdex, que no traen la expansión ni su total oficial, así que el `189` de `136/189` no se usa. Obtén ese dato antes de ordenar y antes de `take(50)`, sin lanzar peticiones innecesarias.
+
+**Hecho:** un test con respuestas resumidas simuladas deja primera la carta cuyo total coincide.
+
+### C2. Búsqueda solo por número (25 %)
+En `ScanService.identify`, si el OCR lee mal el nombre, no hay resultados aunque el número sea correcto. Añade como último intento una búsqueda solo por número.
+
+**Hecho:** un test con un nombre erróneo devuelve candidatas.
+
+### C3. Nombre con PS/HP en la misma línea (25 %)
+En `ScanParser.parse`, una línea como `Furret HP110` se descarta como nombre por llevar dígitos. Quita los PS/HP antes de validarla.
+
+**Hecho:** tests con `HP` y `PS`, antes y después del número.
+
+### C4. Actualizar las actions de CI (10 %)
+Actualiza `checkout`, `setup-java` y `upload-artifact` a versiones no obsoletas.
+
+**Hecho:** CI en verde y sin avisos de obsolescencia de esas actions.
+
+Actualiza `claude.md` con cada corrección.

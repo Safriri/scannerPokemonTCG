@@ -3,9 +3,56 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:scanner_pokemon_tcg/core/scan_parser.dart';
 import 'package:scanner_pokemon_tcg/core/tcgdex_client.dart';
 
 void main() {
+  test(
+    'Ordena resúmenes por el total oficial sin pedir cada detalle',
+    () async {
+      final paths = <String>[];
+      final client = TcgdexClient(
+        MockClient((request) async {
+          paths.add(request.url.path);
+          if (request.url.path.endsWith('/sets')) {
+            return http.Response(
+              jsonEncode([
+                {
+                  'id': 'a',
+                  'name': 'A',
+                  'cardCount': {'official': 100, 'total': 189},
+                },
+                {
+                  'id': 'b',
+                  'name': 'B',
+                  'cardCount': {'official': 189, 'total': 200},
+                },
+              ]),
+              200,
+            );
+          }
+          return http.Response(
+            jsonEncode([
+              {'id': 'a-136', 'localId': '136', 'name': 'Furret'},
+              {'id': 'b-136', 'localId': '136', 'name': 'Furret'},
+            ]),
+            200,
+          );
+        }),
+      );
+      final summaries = await client.search(name: 'Furret', number: '136');
+      final enriched = await client.withSetCounts(summaries);
+      final ranked = ScanParser().rank(
+        const ParsedCardText(name: 'Furret', number: '136', total: '189'),
+        enriched,
+      );
+      expect(ranked.first.id, 'b-136');
+      expect(ranked.first.officialCount, 189);
+      expect(ranked.first.setName, 'B');
+      await client.withSetCounts(summaries);
+      expect(paths, ['/v2/es/cards', '/v2/es/sets']);
+    },
+  );
   test('Recupera el detalle en inglés si falta en español', () async {
     final catalog = TcgdexClient(
       MockClient((request) async {
