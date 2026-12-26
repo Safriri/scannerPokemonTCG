@@ -68,7 +68,7 @@ claude.md
 |---|---|---|---|
 | [x] | 1. Proyecto base y CI | 10 % | 10 % |
 | [x] | 2. Modelos de datos | 5 % | 15 % |
-| [ ] | 3. Cliente TCGdex | 10 % | 25 % |
+| [x] | 3. Cliente TCGdex | 10 % | 25 % |
 | [ ] | 4. Parser del texto escaneado | 15 % | 40 % |
 | [ ] | 5. Escáner con cámara | 15 % | 55 % |
 | [ ] | 6. Confirmación de la carta | 5 % | 60 % |

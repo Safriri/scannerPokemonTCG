@@ -1,7 +1,7 @@
 # Informe para Claude
 
 ## Estado
-Hechas: 1, 2. Pendientes: 3, 4, 5, 6, 7, 8, 9, 10, 11.
+Hechas: 1, 2, 3. Pendientes: 4, 5, 6, 7, 8, 9, 10, 11.
 
 ## Tarea 1
 Se creó la base Flutter para Android e iOS, una pantalla vacía, permisos de cámara y fotos, configuración de firma y CI. Los archivos principales son lib/main.dart, android/, ios/ y .github/workflows/ci.yml. La versión de Flutter está fijada en .flutter-version y CI.
@@ -18,3 +18,6 @@ Se usa Flutter 3.50.4, la versión estable publicada al iniciar el proyecto. La 
 
 ## Tarea 2
 Se añadieron Card, CardPrice y PriceMetrics en lib/core/card.dart. Conservan identificadores, variantes y precios de Cardmarket, incluidos valores nulos. test/fixtures contiene respuestas reales de TCGdex con y sin precios. Se ejecutaron flutter analyze y flutter test en Windows con 3 pruebas correctas.
+
+## Tarea 3
+Se añadieron el cliente HTTP y PriceProvider en lib/core, con búsqueda por nombre y número, alternativa en inglés, caché y errores tipados. Se comprobó el filtro localId contra la API real. flutter analyze y flutter test pasaron con 6 pruebas, incluidas respuestas simuladas.
