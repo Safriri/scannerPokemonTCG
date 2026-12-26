@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 
 import '../core/card.dart' as model;
+import '../core/pricing.dart';
 
 part 'library_database.g.dart';
 
@@ -71,18 +72,27 @@ class LibraryDatabase extends _$LibraryDatabase {
                 LibraryEntriesCompanion(quantity: Value(existing.quantity + 1)),
               );
         } else {
-          final prices = card.pricesFor(variant);
+          final price = PriceComparison.forCard(card, variant).current;
           await into(libraryEntries).insert(
             LibraryEntriesCompanion.insert(
               cardId: card.id,
               variant: variant.name,
               cardJson: jsonEncode(card.toJson()),
               addedAt: DateTime.now(),
-              savedPrice: Value(prices?.trend ?? prices?.avg),
+              savedPrice: Value(price),
             ),
           );
         }
       });
+
+  Future<void> updateCard(model.Card card, model.CardVariant variant) async {
+    await (update(libraryEntries)..where(
+          (t) => t.cardId.equals(card.id) & t.variant.equals(variant.name),
+        ))
+        .write(
+          LibraryEntriesCompanion(cardJson: Value(jsonEncode(card.toJson()))),
+        );
+  }
 
   Future<void> removeCard(String id, model.CardVariant variant) async {
     await (delete(

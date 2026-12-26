@@ -5,6 +5,7 @@ import 'core/card.dart' as model;
 import 'core/tcgdex_client.dart';
 import 'data/library_database.dart';
 import 'features/confirmation_page.dart';
+import 'features/card_detail_page.dart';
 import 'features/library_page.dart';
 import 'features/scanner_page.dart';
 
@@ -81,6 +82,20 @@ class _ScannerAppState extends State<ScannerApp> {
       colorSchemeSeed: const Color(0xffcf303b),
       brightness: Brightness.dark,
     ),
-    home: LibraryPage(database: database, onScan: openScanner),
+    home: LibraryPage(
+      database: database,
+      onScan: openScanner,
+      onOpen: (item) {
+        navigatorKey.currentState!.push(
+          MaterialPageRoute<void>(
+            builder: (_) => CardDetailPage(
+              item: item,
+              database: database,
+              catalog: catalog,
+            ),
+          ),
+        );
+      },
+    ),
   );
 }

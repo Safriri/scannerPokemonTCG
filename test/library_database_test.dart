@@ -45,6 +45,24 @@ void main() {
     );
     expect(normal.quantity, 2);
     expect(normal.savedPrice, 2.5);
+    await db.updateCard(
+      const model.Card(
+        id: 'a',
+        name: 'Furret',
+        localId: '136',
+        price: model.CardPrice(
+          currency: 'EUR',
+          normal: model.PriceMetrics(trend: 5),
+        ),
+      ),
+      model.CardVariant.normal,
+    );
+    expect(
+      (await db.watchItems().first)
+          .singleWhere((e) => e.variant == model.CardVariant.normal)
+          .savedPrice,
+      2.5,
+    );
     expect(
       items
           .singleWhere((e) => e.variant == model.CardVariant.reverse)

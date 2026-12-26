@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/library_database.dart';
+import '../core/pricing.dart';
 import 'confirmation_page.dart';
 
 enum LibrarySort { name, date, price }
 
-String euro(double? value) => value == null
-    ? 'Sin datos'
-    : '${value.toStringAsFixed(2).replaceAll('.', ',')} €';
+double? currentPrice(LibraryItem item) =>
+    PriceComparison.forCard(item.card, item.variant).current;
 
 class LibraryPage extends StatefulWidget {
   final LibraryDatabase database;
@@ -80,13 +80,23 @@ class _LibraryPageState extends State<LibraryPage> {
           (a, b) => switch (sort) {
             LibrarySort.name => a.card.name.compareTo(b.card.name),
             LibrarySort.date => b.addedAt.compareTo(a.addedAt),
-            LibrarySort.price => (b.savedPrice ?? -1).compareTo(
-              a.savedPrice ?? -1,
+            LibrarySort.price => (currentPrice(b) ?? -1).compareTo(
+              currentPrice(a) ?? -1,
             ),
           },
         );
+        final value = libraryValue(
+          all.map((e) => (price: currentPrice(e), quantity: e.quantity)),
+        );
         return Column(
           children: [
+            Padding(
+              padding: const EdgeInsets.all(8),
+              child: Text(
+                'Valor de la biblioteca · ${formatEuro(value.total)}${value.missing > 0 ? ' · ${value.missing} sin datos' : ''}',
+                textAlign: TextAlign.center,
+              ),
+            ),
             Padding(
               padding: const EdgeInsets.all(12),
               child: TextField(
@@ -169,7 +179,7 @@ class _LibraryPageState extends State<LibraryPage> {
                                 Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Text(euro(item.savedPrice)),
+                                    Text(formatEuro(currentPrice(item))),
                                     IconButton(
                                       icon: const Icon(Icons.delete_outline),
                                       tooltip: 'Eliminar',

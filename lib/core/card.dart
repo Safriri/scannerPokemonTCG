@@ -13,6 +13,9 @@ class PriceMetrics {
     this.avg30,
   });
 
+  bool get hasData =>
+      [avg, low, trend, avg1, avg7, avg30].any((v) => v != null);
+
   factory PriceMetrics.fromJson(Json json, {String suffix = ''}) {
     double? value(String key) => (json['$key$suffix'] as num?)?.toDouble();
     return PriceMetrics(
@@ -89,11 +92,23 @@ class Card {
     final pricing = json['pricing'] as Json?;
     final market = pricing?['cardmarket'] as Json?;
     final detailed = <String, CardPrice>{};
+    final priorities = <String, int>{};
     for (final item in (json['variants_detailed'] as List? ?? const [])) {
       if (item is! Json) continue;
       final type = item['type'] as String?;
       final cm = (item['pricing'] as Json?)?['cardmarket'] as Json?;
-      if (type != null && cm != null) detailed[type] = CardPrice.fromJson(cm);
+      if (type != null && cm != null) {
+        // Prefer the standard, unstamped printing when several editions share a type.
+        final stamps = item['stamp'] as List? ?? const [];
+        final subtype = item['subtype'] as String?;
+        final priority =
+            (stamps.isEmpty ? 2 : 0) +
+            (subtype == null || subtype == 'unlimited' ? 1 : 0);
+        if (!priorities.containsKey(type) || priority > priorities[type]!) {
+          priorities[type] = priority;
+          detailed[type] = CardPrice.fromJson(cm);
+        }
+      }
     }
     return Card(
       id: json['id'] as String,
@@ -114,7 +129,7 @@ class Card {
 
   PriceMetrics? pricesFor(CardVariant variant) {
     final specific = variantPrices[variant.name];
-    if (specific != null) return specific.normal;
+    if (specific != null && specific.normal.hasData) return specific.normal;
     return switch (variant) {
       CardVariant.normal => price?.normal,
       CardVariant.holo => price?.holo,

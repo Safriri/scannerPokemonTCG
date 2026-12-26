@@ -14,6 +14,7 @@ void main() {
     expect(card.officialCount, 102);
     expect(card.price?.currency, 'EUR');
     expect(card.price?.normal.trend, isNotNull);
+    expect(card.pricesFor(CardVariant.holo)?.trend, 347.1);
     expect(
       Card.fromJson(card.toJson()).price?.holo.trend,
       card.price?.holo.trend,

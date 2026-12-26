@@ -1,7 +1,7 @@
 # Informe para Claude
 
 ## Estado
-Hechas: 1, 2, 3, 4, 5, 6, 7. Pendientes: 8, 9, 10, 11.
+Hechas: 1, 2, 3, 4, 5, 6, 7, 8. Pendientes: 9, 10, 11.
 
 ## Tarea 1
 Se creó la base Flutter para Android e iOS, una pantalla vacía, permisos de cámara y fotos, configuración de firma y CI. Los archivos principales son lib/main.dart, android/, ios/ y .github/workflows/ci.yml. La versión de Flutter está fijada en .flutter-version y CI.
@@ -33,3 +33,6 @@ Se añadió lib/features/confirmation_page.dart con imagen, nombre, expansión, 
 
 ## Tarea 7
 Se añadieron la base SQLite y su código generado en lib/data/, la cuadrícula con búsqueda, ordenación y borrado en lib/features/library_page.dart y la navegación de confirmación a biblioteca. Las pruebas verifican duplicados, variantes y reapertura de un archivo SQLite. flutter analyze y 30 pruebas pasaron. Actions detectó errores de R8 por clases opcionales de ML Kit y un fallo de lint con Java 17. Se añadieron reglas específicas para los scripts no usados y CI pasó a Java 21. La compilación release se está comprobando.
+
+## Tarea 8
+Se añadieron cálculos en lib/core/pricing.dart, detalle con fecha y actualización en lib/features/card_detail_page.dart y valoración total en la biblioteca. Las comparaciones conservan el precio inicial y muestran Sin datos cuando falta información. En la respuesta real swsh3-136, TCGdex dio 0,11 EUR tanto para normal como para reverse. Se usa el precio por variante cuando está disponible y se advierte de esa limitación. Para ediciones múltiples se prefiere la impresión estándar sin sello. flutter analyze y 32 pruebas pasaron. El release Android local pasó tras corregir R8 en la tarea anterior.
