@@ -60,3 +60,6 @@ Se añadieron iconos originales para Android e iOS, regenerables con tool/genera
 
 ## Corrección C1
 Se consultó la lista de expansiones de TCGdex una vez y se incorporó cardCount.official a los resúmenes antes de ordenar y limitar a 50. La lista se reutiliza en la caché HTTP local. Se comprobó el campo con respuestas reales y un test simulado verifica la prioridad y evita solicitudes por carta. flutter analyze y 42 pruebas pasaron. Si falla la consulta opcional de expansiones, el escaneo continúa sin esa señal.
+
+## Corrección C2
+ScanService intenta la búsqueda por número si fallan nombre y número y después el nombre solo. Se añadió test/scan_service_test.dart con un nombre OCR incorrecto y respuestas simuladas. flutter analyze y 43 pruebas pasaron.

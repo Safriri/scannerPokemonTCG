@@ -29,10 +29,16 @@ class ScanService {
             bottom: line.boundingBox.bottom,
           ),
     ];
-    final parsed = parser.parse(lines);
+    return searchCandidates(parser.parse(lines));
+  }
+
+  Future<List<model.Card>> searchCandidates(ParsedCardText parsed) async {
     var cards = await catalog.search(name: parsed.name, number: parsed.number);
     if (cards.isEmpty && parsed.name != null && parsed.number != null) {
       cards = await catalog.search(name: parsed.name);
+    }
+    if (cards.isEmpty && parsed.number != null && parsed.name != null) {
+      cards = await catalog.search(number: parsed.number);
     }
     if (parsed.total != null && cards.isNotEmpty) {
       try {

@@ -183,7 +183,7 @@ Las tareas 1 a 11 están hechas: no las repitas. Haz estas correcciones en orden
 | Hecho | Corrección | Peso | Acumulado |
 |---|---|---|---|
 | [x] | C1. Usar el total de la expansión al ordenar | 40 % | 40 % |
-| [ ] | C2. Búsqueda solo por número | 25 % | 65 % |
+| [x] | C2. Búsqueda solo por número | 25 % | 65 % |
 | [ ] | C3. Nombre con PS/HP en la misma línea | 25 % | 90 % |
 | [ ] | C4. Actualizar las actions de CI | 10 % | 100 % |
 
