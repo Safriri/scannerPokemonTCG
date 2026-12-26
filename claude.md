@@ -1,7 +1,7 @@
 # Informe para Claude
 
 ## Estado
-Hechas: 1, 2, 3. Pendientes: 4, 5, 6, 7, 8, 9, 10, 11.
+Hechas: 1, 2, 3, 4. Pendientes: 5, 6, 7, 8, 9, 10, 11.
 
 ## Tarea 1
 Se creó la base Flutter para Android e iOS, una pantalla vacía, permisos de cámara y fotos, configuración de firma y CI. Los archivos principales son lib/main.dart, android/, ios/ y .github/workflows/ci.yml. La versión de Flutter está fijada en .flutter-version y CI.
@@ -21,3 +21,6 @@ Se añadieron Card, CardPrice y PriceMetrics en lib/core/card.dart. Conservan id
 
 ## Tarea 3
 Se añadieron el cliente HTTP y PriceProvider en lib/core, con búsqueda por nombre y número, alternativa en inglés, caché y errores tipados. Se comprobó el filtro localId contra la API real. flutter analyze y flutter test pasaron con 6 pruebas, incluidas respuestas simuladas.
+
+## Tarea 4
+Se creó lib/core/scan_parser.dart con lectura por posición, números de colección, códigos de promoción y ordenación de candidatas. test/scan_parser_test.dart pasó 20 casos, incluidos ceros y confusiones OCR. flutter analyze pasó sin incidencias.
